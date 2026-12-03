@@ -1,0 +1,45 @@
+{
+  "title": "AlternatingQuadratic: a Lean 4 formalization of the alternating quadratic floor sum modulo 4",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Farland, Joseph S.",
+      "orcid": "0009-0007-6809-804X"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24507181",
+      "relation": "requires",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24508994",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23673418",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/jkfarland-bot/AlternatingQuadratic",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "quadratic residues",
+    "floor sums",
+    "class numbers",
+    "formal verification"
+  ],
+  "description": "Lean 4 / Mathlib formalization accompanying the note 'The alternating quadratic floor sum modulo 4: lattice counts, class numbers, and even numerators'. For odd N and an integer h let A(h/N) be the sum over 1 <= n <= (N-1)/2 of (-1)^floor(h n^2 / N). The formalization proves that A(h/N) is determined modulo 4 by the lattice count L(h/N) = sum floor(h n^2/N); that for an odd prime p not dividing h, 24 p L(h/p) = h p (p^2-1) - 6 p (p-1) - 12 (h/p) S(p) with S(p) = sum a (a/p); hence A(h/p) = (p-1) - 2h(p^2-1)/24 - (h/p) hB(p) (mod 4), where hB(p) = -S(p)/p is the Bernoulli form of the class number; that hB(p) is odd for p = 3 (mod 4); that A(2a/p) = (a/p)(2 - (2/p)) hB(p) exactly; and, building on MeanResidue, a congruence for A(N) modulo 4 for every odd N through the weighted class numbers of the divisors of N. Statements are checked against the proofs by Lean's comparator and replayed in the Lean, nanoda and con-ron kernels. No sorry, no native_decide; standard axioms only. Dirichlet's class number formula is quoted, not formalized.",
+  "notes": "AI assistance: the Lean code and the Python script in the folder numerics were drafted and repaired by Claude (Anthropic), an AI model, and compiled locally with lake. Every proof is checked by the Lean kernel, and Lean's comparator checks the statements against the proofs. The author, Joseph S. Farland, chose the scope, directed the work, and is responsible for the contents. No external human reviewer has checked the formalization."
+}

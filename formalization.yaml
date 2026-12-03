@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "AlternatingQuadratic: the alternating quadratic floor sum modulo 4"
+  description: >-
+    For odd N and an integer h let A(h/N) = sum_{n=1}^{(N-1)/2} (-1)^floor(h n^2/N) and L(h/N) = sum floor(h n^2/N). The
+    development proves that A(h/N) = (N-1)/2 - 2 L(h/N) (mod 4); that for an odd prime p not dividing h,
+    24 p L(h/p) = h p (p^2-1) - 6 p (p-1) - 12 (h/p) S(p) with S(p) = sum_a a (a/p); that p divides S(p) for p > 3 and
+    S(p) = 0 for p = 1 (mod 4); hence, with hB(p) = -S(p)/p, the congruence A(h/p) = (p-1) - 2h(p^2-1)/24 - (h/p) hB(p)
+    (mod 4), the oddness of hB(p) for p = 3 (mod 4), and the identity A(2a/p) = (a/p)(2 - (2/p)) hB(p). For every odd N it
+    proves a congruence for A(N) modulo 4 through the divisor sum of weighted class numbers formalized in MeanResidue.
+  authors:
+    - "Joseph S. Farland"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joseph S. Farland"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A15", "11R29", "11P21", "68V20"]
+
+sources:
+  - title: "The alternating quadratic floor sum modulo 4: lattice counts, class numbers, and even numerators"
+    authors:
+      - "Joseph S. Farland"
+    type: "article"
+    location: "Preprint, Zenodo, 2026"
+    relationship: "formalizes"
+    note: >-
+      The companion note. Formalized: Lemma 2.1, Theorem 2.2, Corollary 2.3, Theorem 3.1, Corollary 3.2, Theorem 3.3
+      and Theorem 4.1. Not formalized: Dirichlet's class number formula and the conductor formula (quoted), and the
+      identification of A(2/p) with Jacobi's sum (checked numerically).
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "MeanResidue: a Lean 4 formalization of the mean quadratic residue"
+    authors:
+      - "Joseph S. Farland"
+    type: "software"
+    location: "https://github.com/jkfarland-bot/MeanResidue, tag v1.03; doi:10.5281/zenodo.24507181"
+    relationship: "builds_on"
+    note: "Supplies S_n, s(n), G(d) and the divisor-sum formula used in Theorem 4.1."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Formalized: the parity step; the exact lattice-count identity at odd primes; p | S(p) and S(p) = 0 for p = 1 (mod 4);
+    the exact formula for 2 L(h/p) and the congruence for A(h/p) modulo 4; the cases h = 1 including the oddness of hB(p)
+    for p = 3 (mod 4); the exact value of A(2a/p); the lattice count and the congruence for A(N) for every odd N; agreement
+    of hB(p) with MeanResidue's Jacobi-symbol form. Not formalized: Dirichlet's class number formula and the conductor
+    formula (quoted).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude.ai with code execution"
+      tool_setup: >-
+        AI-assisted: the Lean code was drafted and repaired by Claude against the note's statements and proofs,
+        compiled locally with lake, and checked with Palomar's lake comparator script.
+      cost:
+        wall_time: "about two hours"
+        spend_usd: "subscription-based"
+        hardware: "API-only plus a cloud container"
+      prompting_notes: "The model was asked to formalize the note's statements without sorry or native_decide."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author chose the scope: the prime-modulus identities, the even numerators and the odd-modulus congruence, with
+    Dirichlet's formula quoted.
+
+fidelity:
+  divergences: >-
+    The Legendre symbol is Mathlib's quadratic character of ZMod p. S(p) is a sum over ZMod p of the character times the
+    canonical representative, and hB(p) is defined as -(S(p) / p) with integer division; p_dvd_S shows the division is
+    exact. (p^2-1)/24 is natural-number division, exact for p > 3 by the note's Corollary 2.3. The odd-modulus statement is
+    an existence of an integer multiple of 4 in Q, with S_N, s(N) and G(d) taken from MeanResidue.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Joseph S. Farland"
+  notes: >-
+    The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator, bodies
+    included. Section 5 of the note lists the statement that each theorem of Challenge.lean formalizes. The script in
+    numerics/ checks the statements over a finite range; it is not part of the formal verification. No external referee
+    has reviewed the note or the formalization.
+
+alignment:
+  namespace: "AlternatingQuadratic"
+  statements:
+    - source: "Lemma 2.1"
+      lean: "AlternatingQuadratic.A_modEq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 2.2"
+      lean: "AlternatingQuadratic.L_identity"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 2.3: p divides S(p)"
+      lean: "AlternatingQuadratic.p_dvd_S"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 2.3: S(p) = 0 for p = 1 (mod 4)"
+      lean: "AlternatingQuadratic.S_eq_zero"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 3.1: the exact formula"
+      lean: "AlternatingQuadratic.two_L_exact"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 3.1: the congruence"
+      lean: "AlternatingQuadratic.A_prime_modEq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 3.2(1)"
+      lean: "AlternatingQuadratic.A_one_mod_four"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 3.2(2)"
+      lean: "AlternatingQuadratic.A_three_mod_four"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 3.3"
+      lean: "AlternatingQuadratic.A_even"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 4.1: the lattice count"
+      lean: "AlternatingQuadratic.L_one_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 4.1: the congruence"
+      lean: "AlternatingQuadratic.A_odd_modEq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Section 5: hB in Jacobi-symbol form"
+      lean: "AlternatingQuadratic.hB_eq_meanResidue"
+      module: "Challenge"
+      status: "proved"

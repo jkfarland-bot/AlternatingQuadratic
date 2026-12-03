@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AlternatingQuadratic.A_modEq",
+    "AlternatingQuadratic.L_identity",
+    "AlternatingQuadratic.p_dvd_S",
+    "AlternatingQuadratic.S_eq_zero",
+    "AlternatingQuadratic.two_L_exact",
+    "AlternatingQuadratic.A_prime_modEq",
+    "AlternatingQuadratic.A_one_mod_four",
+    "AlternatingQuadratic.A_three_mod_four",
+    "AlternatingQuadratic.A_even",
+    "AlternatingQuadratic.L_one_eq",
+    "AlternatingQuadratic.A_odd_modEq",
+    "AlternatingQuadratic.hB_eq_meanResidue"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

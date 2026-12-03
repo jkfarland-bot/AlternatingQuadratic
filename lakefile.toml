@@ -1,0 +1,24 @@
+name = "AlternatingQuadratic"
+version = "0.1.0"
+defaultTargets = ["AlternatingQuadratic", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "AlternatingQuadratic"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[require]]
+name = "MeanResidue"
+git = "https://github.com/jkfarland-bot/MeanResidue"
+rev = "v1.03"

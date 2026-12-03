@@ -1,0 +1,2 @@
+1-3: primes 3 < p < 1500: 164798 pairs (h, p) and all even numerators checked, mismatches: 0
+4: odd N < 4000: 2000 values checked, mismatches: 0
