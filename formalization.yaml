@@ -41,7 +41,9 @@ sources:
       in Corollary 8.3. Not formalized: Dirichlet's class number formula and the conductor formula (quoted), the
       identification of A(2/p) with Jacobi's sum (checked numerically), the identification of character kernels with
       groups of powers, the existence of psi and psi^2 = (./p) (standard facts on the cyclic group), and the class number
-      interpretations of Remark 7.2 (quoted).
+      interpretations of Remark 7.2 (quoted). One-line consequences of stated theorems that are not stated separately:
+      A(p) != 0 for p = 5 (mod 8) in Corollary 3.2, A(2a/p) = 0 for p = 1 (mod 4) in Theorem 3.3, the mean A_4(p) in
+      Theorem 7.1, and the non-vanishing clauses of Corollary 8.2.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
 
@@ -107,7 +109,10 @@ review:
     The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator, bodies
     included. Section 9 of the note lists the statement that each theorem of Challenge.lean formalizes. The script in
     numerics/ checks the statements over a finite range; it is not part of the formal verification. No external referee
-    has reviewed the note or the formalization.
+    has reviewed the note or the formalization. On 3 December 2026 every theorem and definition of Challenge.lean was
+    compared with the note by an independent reviewer, a separate instance of Claude Sonnet (Anthropic) with no part in
+    writing the development; its report is review/challenge_review_2026-12-03.md. It approved the statements with notes;
+    the abstract of the note and the list of statements not stated separately were revised in response.
 
 alignment:
   namespace: "AlternatingQuadratic"
