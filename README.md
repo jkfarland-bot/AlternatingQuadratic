@@ -3,6 +3,9 @@
 Lean 4 / Mathlib formalization accompanying J. S. Farland, *The alternating quadratic floor sum: congruences modulo 4,
 class numbers, and orbit sums over subgroups* (preprint, 2026).
 
+Software DOI (all versions): [10.5281/zenodo.24795415](https://doi.org/10.5281/zenodo.24795415); v1.0.0:
+[10.5281/zenodo.24795416](https://doi.org/10.5281/zenodo.24795416).
+
 For odd `N` and an integer `h` let `A(h/N) = ∑_{n=1}^{(N-1)/2} (-1)^⌊hn²/N⌋` and `L(h/N) = ∑_{n=1}^{(N-1)/2} ⌊hn²/N⌋`.
 The weight is the parity of a lattice count, so `A` is determined modulo `4` by `L`, and `L` is evaluated through the
 Bernoulli form `hB(p) = -(1/p) ∑_{a<p} a (a/p)` of the class number. For a prime `p` the function
