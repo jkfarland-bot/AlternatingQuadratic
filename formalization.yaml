@@ -33,7 +33,7 @@ sources:
     authors:
       - "Joseph S. Farland"
     type: "article"
-    location: "Preprint, Zenodo, 2026"
+    location: "Preprint, Zenodo, 2026; doi:10.5281/zenodo.24796053"
     relationship: "formalizes"
     note: >-
       The companion note. Formalized: Lemma 2.1, Theorem 2.2, Corollary 2.3, Theorem 3.1, Corollary 3.2, Theorem 3.3,

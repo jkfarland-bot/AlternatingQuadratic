@@ -1,7 +1,8 @@
 # AlternatingQuadratic
 
 Lean 4 / Mathlib formalization accompanying J. S. Farland, *The alternating quadratic floor sum: congruences modulo 4,
-class numbers, and orbit sums over subgroups* (preprint, 2026).
+class numbers, and orbit sums over subgroups* (preprint, Zenodo, 2026,
+[doi:10.5281/zenodo.24796053](https://doi.org/10.5281/zenodo.24796053)).
 
 Software DOI (all versions): [10.5281/zenodo.24795415](https://doi.org/10.5281/zenodo.24795415); v1.0.0:
 [10.5281/zenodo.24795416](https://doi.org/10.5281/zenodo.24795416).
