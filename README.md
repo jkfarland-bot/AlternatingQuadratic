@@ -47,7 +47,7 @@ Orbit sums (namespace `OrbitSums`, Sections 5 to 8), with `ε(x) = (-1)^⟨x⟩`
 
 The orbit part was first prepared as a separate repository, OrbitSums, and merged here before either was archived.
 
-`Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `AlternatingQuadratic/`.
+`AlternatingQuadratic/Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `AlternatingQuadratic/`.
 Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda and con-ron kernels
 (`scripts/verify-comparator.sh`). No `sorry`, no `native_decide`; standard axioms only.
 

@@ -22,5 +22,5 @@ sums over subgroups" (doi:10.5281/zenodo.24796053).
 * `AlternatingQuadratic.OrbitSums`: the sign form of `F`, its Fourier coefficients and orbit sums, the quartic orbit
   and `F` modulo 4.
 
-`Challenge.lean` states the results for Lean's comparator and `Solution.lean` proves them.
+`AlternatingQuadratic/Challenge.lean` states the results for Lean's comparator and `Solution.lean` proves them.
 -/
