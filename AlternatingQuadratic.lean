@@ -4,3 +4,7 @@ public import AlternatingQuadratic.Defs
 public import AlternatingQuadratic.Core
 public import AlternatingQuadratic.Prime
 public import AlternatingQuadratic.Composite
+public import AlternatingQuadratic.OrbitSums.Defs
+public import AlternatingQuadratic.OrbitSums.Basic
+public import AlternatingQuadratic.OrbitSums.Orbit
+public import AlternatingQuadratic.OrbitSums.Quartic

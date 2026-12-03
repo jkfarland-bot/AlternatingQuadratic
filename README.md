@@ -1,13 +1,17 @@
 # AlternatingQuadratic
 
-Lean 4 / Mathlib formalization accompanying J. S. Farland, *The alternating quadratic floor sum modulo 4: lattice counts,
-class numbers, and even numerators* (preprint, Zenodo, 2026).
+Lean 4 / Mathlib formalization accompanying J. S. Farland, *The alternating quadratic floor sum: congruences modulo 4,
+class numbers, and orbit sums over subgroups* (preprint, 2026).
 
 For odd `N` and an integer `h` let `A(h/N) = ∑_{n=1}^{(N-1)/2} (-1)^⌊hn²/N⌋` and `L(h/N) = ∑_{n=1}^{(N-1)/2} ⌊hn²/N⌋`.
 The weight is the parity of a lattice count, so `A` is determined modulo `4` by `L`, and `L` is evaluated through the
-Bernoulli form `hB(p) = -(1/p) ∑_{a<p} a (a/p)` of the class number.
+Bernoulli form `hB(p) = -(1/p) ∑_{a<p} a (a/p)` of the class number. For a prime `p` the function
+`F(a) = A(h/p)`, `h` the odd representative of `a` in `[1, 2p)`, is then studied on `(Z/p)^×`: its Fourier coefficients
+and its sums over subgroups.
 
 ## What is formalized
+
+Congruences (namespace `AlternatingQuadratic`, Sections 2 to 4 of the note):
 
 - `A_modEq`: `A(h/N) ≡ (N-1)/2 - 2 L(h/N) (mod 4)` for all `h`, `N`.
 - `L_identity`: for an odd prime `p ∤ h`, `24p L(h/p) = hp(p²-1) - 6p(p-1) - 12 (h/p) S(p)`, where `S(p) = ∑_a a (a/p)`.
@@ -23,13 +27,32 @@ Bernoulli form `hB(p) = -(1/p) ∑_{a<p} a (a/p)` of the class number.
   [MeanResidue](https://github.com/jkfarland-bot/MeanResidue) (`v1.03`).
 - `hB_eq_meanResidue`: `hB(p)` agrees with MeanResidue's Bernoulli form written with the Jacobi symbol.
 
+Orbit sums (namespace `OrbitSums`, Sections 5 to 8), with `ε(x) = (-1)^⟨x⟩`, `G(η) = ∑_x ε(x) η(x)`,
+`H(η) = ∑_{n≤(p-1)/2} (-1)^n η(n)`, `S(η) = ∑_{n≤(p-1)/2} η(n)` and `Q(η) = ∑_{n≤(p-1)/4} η(n)`:
+
+- `F_eq`: the sign form `F(a) = ∑_{n≤(p-1)/2} (-1)^n ε(an²)`.
+- `G_eq`, `H_eq`, `G_even`, `S_even`: the half-sum identities, and `G(η) = 0`, `S(η) = 0` for even `η` (`η ≠ 1`).
+- `fhat_eq`: `∑_a F(a) χ̄(a) = H(χ²) G(χ̄)`.
+- `orbit_general`, `orbit`: for `χ^m = 1`, `m ∑_{χ(a)=1} F(a) = ∑_{j<m} H(χ^{2j}) G(χ̄^j)`.
+- `orbit_odd`: for `p ≡ 1 (mod 4)` only the odd powers of `χ` contribute, through `4 χ^j(2) Q(χ^{2j}) S(χ̄^j)`.
+- `quartic_card`, `quartic`: for `ψ^4 = 1`, `ψ(2) = i`, the kernel has `(p-1)/4` elements and
+  `∑_{ψ(a)=1} F(a) = 2 Q(ψ²) Im S(ψ)`.
+- `F_mod_four_one`, `F_mod_four_five`: `F(a) ≡ 0 (mod 4)` for `p ≡ 1 (mod 8)`, `F(a) ≡ 2 (mod 4)` for `p ≡ 5 (mod 8)`.
+- `quartic_odd`: `Q(ψ²) Im S(ψ)` is an odd integer for `p ≡ 5 (mod 8)`.
+- `orbit_dvd_four`: `4 ∣ ∑_{χ(a)=1} F(a)` for `p ≡ 1 (mod 8)`, so `32 ∣ (p-1) A_8(p)`.
+
+The orbit part was first prepared as a separate repository, OrbitSums, and merged here before either was archived.
+
 `Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `AlternatingQuadratic/`.
 Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda and con-ron kernels
 (`scripts/verify-comparator.sh`). No `sorry`, no `native_decide`; standard axioms only.
 
 Not formalized: Dirichlet's class number formula (`hB(p) = h(-p)` for `p ≡ 3 (mod 4)`) and the conductor formula, which are
 quoted in the note and in MeanResidue to interpret `hB` and `G` as class numbers; and the identification of `A(2/p)` with
-Jacobi's sum `∑_{0<x<p/2} (x/p)`, which is checked numerically in [`numerics/`](numerics/).
+Jacobi's sum `∑_{0<x<p/2} (x/p)`, which is checked numerically in [`numerics/`](numerics/); that the kernel of a
+character of order `m` is the group of `m`-th powers, the existence of `ψ` exactly for `p ≡ 5 (mod 8)` and `ψ² = (·/p)`
+(standard facts on the cyclic group); and the class number interpretations `q = h(-4p)/2` and `S(ψ) = -(2+i) B_{1,ψ}`
+(quoted).
 
 ## Build
 
@@ -43,7 +66,7 @@ Toolchain `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`.
 
 ## AI assistance
 
-The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with
+The Lean code and the numerical scripts were drafted and repaired by Claude (Anthropic), an AI model, and compiled with
 lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland,
 chose the questions, directed the work, and is responsible for the contents.
 

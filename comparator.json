@@ -13,7 +13,22 @@
     "AlternatingQuadratic.A_even",
     "AlternatingQuadratic.L_one_eq",
     "AlternatingQuadratic.A_odd_modEq",
-    "AlternatingQuadratic.hB_eq_meanResidue"
+    "AlternatingQuadratic.hB_eq_meanResidue",
+    "OrbitSums.F_eq",
+    "OrbitSums.G_eq",
+    "OrbitSums.H_eq",
+    "OrbitSums.G_even",
+    "OrbitSums.S_even",
+    "OrbitSums.fhat_eq",
+    "OrbitSums.orbit_general",
+    "OrbitSums.orbit",
+    "OrbitSums.orbit_odd",
+    "OrbitSums.quartic_card",
+    "OrbitSums.quartic",
+    "OrbitSums.F_mod_four_one",
+    "OrbitSums.F_mod_four_five",
+    "OrbitSums.orbit_dvd_four",
+    "OrbitSums.quartic_odd"
   ],
   "definition_names": [],
   "permitted_axioms": [

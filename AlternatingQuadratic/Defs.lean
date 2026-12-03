@@ -24,6 +24,10 @@ def A (h N : ℕ) : ℤ := ∑ n ∈ Icc 1 ((N - 1) / 2), (-1 : ℤ) ^ (h * n ^ 
 /-- `L(h/N) = ∑_{n=1}^{(N-1)/2} ⌊hn²/N⌋`. -/
 def L (h N : ℕ) : ℕ := ∑ n ∈ Icc 1 ((N - 1) / 2), h * n ^ 2 / N
 
+/-- `NeZero p` from `Fact p.Prime`, named so that every definition summing over `ZMod p` uses this one constant
+(see the Palomar template notes, rule 4). -/
+instance neZero_of_fact_prime (p : ℕ) [hp : Fact p.Prime] : NeZero p := ⟨hp.out.ne_zero⟩
+
 /-- `S(p) = ∑_{z ∈ ZMod p} χ(z) z`, i.e. `∑_{0 ≤ a < p} a (a/p)`. -/
 noncomputable def S (p : ℕ) [Fact p.Prime] : ℤ := ∑ z : ZMod p, quadraticChar (ZMod p) z * (z.val : ℤ)
 

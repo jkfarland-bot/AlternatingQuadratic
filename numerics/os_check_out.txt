@@ -1,0 +1,5 @@
+1. sign form: 29184 cases, mismatches: 0
+2. F mod 4: 13780 cases, mismatches: 0
+3. quartic orbit and oddness: 110 cases, mismatches: 0
+4. octic orbit formula and 4 | sum: 101 cases, mismatches: 0
+5. q = h(-4p)/2: 110 cases, mismatches: 0

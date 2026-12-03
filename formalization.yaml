@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "AlternatingQuadratic: the alternating quadratic floor sum modulo 4"
+  name: "AlternatingQuadratic: the alternating quadratic floor sum modulo 4 and its orbit sums"
   description: >-
     For odd N and an integer h let A(h/N) = sum_{n=1}^{(N-1)/2} (-1)^floor(h n^2/N) and L(h/N) = sum floor(h n^2/N). The
     development proves that A(h/N) = (N-1)/2 - 2 L(h/N) (mod 4); that for an odd prime p not dividing h,
@@ -10,6 +10,14 @@ project:
     S(p) = 0 for p = 1 (mod 4); hence, with hB(p) = -S(p)/p, the congruence A(h/p) = (p-1) - 2h(p^2-1)/24 - (h/p) hB(p)
     (mod 4), the oddness of hB(p) for p = 3 (mod 4), and the identity A(2a/p) = (a/p)(2 - (2/p)) hB(p). For every odd N it
     proves a congruence for A(N) modulo 4 through the divisor sum of weighted class numbers formalized in MeanResidue.
+    For a nonzero residue a modulo p let F(a) = A(h/p), h the odd representative of a in [1, 2p). The development proves
+    the sign form of F; the half-sum identities for G(eta) = sum_x (-1)^x eta(x) and H(eta) = sum_{n<p/2} (-1)^n eta(n);
+    the factorization sum_a F(a) conj(chi)(a) = H(chi^2) G(conj chi); that the sum of F over the kernel of a character of
+    order dividing m is (1/m) sum_{j<m} H(chi^{2j}) G(conj chi^j), which for p = 1 (mod 4) runs over the odd powers of chi;
+    the quartic orbit sum_{psi(a)=1} F(a) = 2 Q(psi^2) Im S(psi) for psi^4 = 1, psi(2) = i; F(a) modulo 4 for
+    p = 1, 5 (mod 8); the oddness of Q(psi^2) Im S(psi) for p = 5 (mod 8); and the divisibility of every kernel sum of F
+    by 4 for p = 1 (mod 8). These results were first prepared as a separate release, OrbitSums, merged here before any
+    release was archived.
   authors:
     - "Joseph S. Farland"
   license: "Apache-2.0"
@@ -18,19 +26,22 @@ project:
 
 classification:
   arxiv: ["math.NT"]
-  msc2020: ["11A15", "11R29", "11P21", "68V20"]
+  msc2020: ["11A15", "11R29", "11P21", "11L10", "68V20"]
 
 sources:
-  - title: "The alternating quadratic floor sum modulo 4: lattice counts, class numbers, and even numerators"
+  - title: "The alternating quadratic floor sum: congruences modulo 4, class numbers, and orbit sums over subgroups"
     authors:
       - "Joseph S. Farland"
     type: "article"
     location: "Preprint, Zenodo, 2026"
     relationship: "formalizes"
     note: >-
-      The companion note. Formalized: Lemma 2.1, Theorem 2.2, Corollary 2.3, Theorem 3.1, Corollary 3.2, Theorem 3.3
-      and Theorem 4.1. Not formalized: Dirichlet's class number formula and the conductor formula (quoted), and the
-      identification of A(2/p) with Jacobi's sum (checked numerically).
+      The companion note. Formalized: Lemma 2.1, Theorem 2.2, Corollary 2.3, Theorem 3.1, Corollary 3.2, Theorem 3.3,
+      Theorem 4.1, Lemma 5.1, Proposition 5.2, Theorems 5.3, 6.1, 6.2, 7.1 and 8.1, Corollary 8.2 and the divisibility
+      in Corollary 8.3. Not formalized: Dirichlet's class number formula and the conductor formula (quoted), the
+      identification of A(2/p) with Jacobi's sum (checked numerically), the identification of character kernels with
+      groups of powers, the existence of psi and psi^2 = (./p) (standard facts on the cyclic group), and the class number
+      interpretations of Remark 7.2 (quoted).
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "MeanResidue: a Lean 4 formalization of the mean quadratic residue"
@@ -48,8 +59,11 @@ status:
     Formalized: the parity step; the exact lattice-count identity at odd primes; p | S(p) and S(p) = 0 for p = 1 (mod 4);
     the exact formula for 2 L(h/p) and the congruence for A(h/p) modulo 4; the cases h = 1 including the oddness of hB(p)
     for p = 3 (mod 4); the exact value of A(2a/p); the lattice count and the congruence for A(N) for every odd N; agreement
-    of hB(p) with MeanResidue's Jacobi-symbol form. Not formalized: Dirichlet's class number formula and the conductor
-    formula (quoted).
+    of hB(p) with MeanResidue's Jacobi-symbol form; the sign form of F; the half-sum identities; the factorization of the
+    Fourier coefficients; orbit sums as kernel sums and their reduction to odd powers for p = 1 (mod 4); the quartic orbit
+    and the size of the kernel; F modulo 4 for p = 1, 5 (mod 8); the oddness of the quartic orbit; divisibility by 4 of
+    kernel sums for p = 1 (mod 8). Not formalized: Dirichlet's class number formula and the conductor formula, kernels as
+    groups of powers, the existence of psi, and the class number interpretations (quoted).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -63,21 +77,28 @@ automation:
         AI-assisted: the Lean code was drafted and repaired by Claude against the note's statements and proofs,
         compiled locally with lake, and checked with Palomar's lake comparator script.
       cost:
-        wall_time: "about two hours"
+        wall_time: "about four hours"
         spend_usd: "subscription-based"
         hardware: "API-only plus a cloud container"
       prompting_notes: "The model was asked to formalize the note's statements without sorry or native_decide."
   spend_usd: "subscription-based"
   notes: >-
     The author chose the scope: the prime-modulus identities, the even numerators and the odd-modulus congruence, with
-    Dirichlet's formula quoted.
+    Dirichlet's formula quoted; and the factorization, the orbit identities, the quartic orbit and the 2-adic statements,
+    with the class number interpretations quoted.
 
 fidelity:
   divergences: >-
     The Legendre symbol is Mathlib's quadratic character of ZMod p. S(p) is a sum over ZMod p of the character times the
     canonical representative, and hB(p) is defined as -(S(p) / p) with integer division; p_dvd_S shows the division is
     exact. (p^2-1)/24 is natural-number division, exact for p > 3 by the note's Corollary 2.3. The odd-modulus statement is
-    an existence of an integer multiple of 4 in Q, with S_N, s(N) and G(d) taken from MeanResidue.
+    an existence of an integer multiple of 4 in Q, with S_N, s(N) and G(d) taken from MeanResidue. In the orbit part
+    (namespace OrbitSums) characters are MulChar (ZMod p) C. The subgroup of m-th powers is replaced by the kernel
+    {a : chi(a) = 1} of a character with chi^m = 1; the note's means A_m(p) are the kernel sums divided by the kernel
+    size. The quartic character is any psi with psi^4 = 1 and psi(2) = i; that psi^2 is the Legendre symbol is not used.
+    The odd lift is a.val if odd and a.val + p otherwise. The octic formula of Corollary 8.3 is the case m = 8 of
+    orbit_odd; only its divisibility statement is a separate theorem. A named instance neZero_of_fact_prime supplies
+    NeZero p for every sum over ZMod p, so that the Challenge and the development use the same constant.
 
 review:
   status: "self-assessed"
@@ -85,7 +106,7 @@ review:
     - "Joseph S. Farland"
   notes: >-
     The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator, bodies
-    included. Section 5 of the note lists the statement that each theorem of Challenge.lean formalizes. The script in
+    included. Section 9 of the note lists the statement that each theorem of Challenge.lean formalizes. The script in
     numerics/ checks the statements over a finite range; it is not part of the formal verification. No external referee
     has reviewed the note or the formalization.
 
@@ -136,7 +157,67 @@ alignment:
       lean: "AlternatingQuadratic.A_odd_modEq"
       module: "Challenge"
       status: "proved"
-    - source: "Section 5: hB in Jacobi-symbol form"
+    - source: "Section 9: hB in Jacobi-symbol form"
       lean: "AlternatingQuadratic.hB_eq_meanResidue"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 5.1"
+      lean: "OrbitSums.F_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 5.2(1): G"
+      lean: "OrbitSums.G_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 5.2(1): H"
+      lean: "OrbitSums.H_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 5.2(2): G of an even character"
+      lean: "OrbitSums.G_even"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 5.2(2): S of an even nontrivial character"
+      lean: "OrbitSums.S_even"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 5.3"
+      lean: "OrbitSums.fhat_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 6.1: general f"
+      lean: "OrbitSums.orbit_general"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 6.1: F"
+      lean: "OrbitSums.orbit"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 6.2"
+      lean: "OrbitSums.orbit_odd"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 7.1: the kernel count"
+      lean: "OrbitSums.quartic_card"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 7.1: the quartic orbit"
+      lean: "OrbitSums.quartic"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 8.1, p = 1 (mod 8)"
+      lean: "OrbitSums.F_mod_four_one"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 8.1, p = 5 (mod 8)"
+      lean: "OrbitSums.F_mod_four_five"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 8.2"
+      lean: "OrbitSums.quartic_odd"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 8.3: divisibility"
+      lean: "OrbitSums.orbit_dvd_four"
       module: "Challenge"
       status: "proved"

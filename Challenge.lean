@@ -26,6 +26,10 @@ def A (h N : ℕ) : ℤ := ∑ n ∈ Icc 1 ((N - 1) / 2), (-1 : ℤ) ^ (h * n ^ 
 /-- `L(h/N) = ∑_{n=1}^{(N-1)/2} ⌊hn²/N⌋`. -/
 def L (h N : ℕ) : ℕ := ∑ n ∈ Icc 1 ((N - 1) / 2), h * n ^ 2 / N
 
+/-- `NeZero p` from `Fact p.Prime`, named so that every definition summing over `ZMod p` uses this one constant
+(see the Palomar template notes, rule 4). -/
+instance neZero_of_fact_prime (p : ℕ) [hp : Fact p.Prime] : NeZero p := ⟨hp.out.ne_zero⟩
+
 /-- `S(p) = ∑_{z ∈ ZMod p} χ(z) z`, i.e. `∑_{0 ≤ a < p} a (a/p)`. -/
 noncomputable def S (p : ℕ) [Fact p.Prime] : ℤ := ∑ z : ZMod p, quadraticChar (ZMod p) z * (z.val : ℤ)
 
@@ -83,3 +87,105 @@ theorem hB_eq_meanResidue {p : ℕ} [Fact p.Prime] (hp3 : 3 < p) : (hB p : ℚ) 
   sorry
 
 end AlternatingQuadratic
+
+/-!
+## Orbit sums (formerly the release `OrbitSums`)
+
+The definitions of `AlternatingQuadratic/OrbitSums/Defs.lean` and the statements proved in `AlternatingQuadratic/OrbitSums/`.
+They use the floor sum `AlternatingQuadratic.A` defined above.
+-/
+
+open Finset Complex
+
+namespace OrbitSums
+
+section defs
+
+variable (p : ℕ) [Fact p.Prime]
+
+/-- `eps x = (-1)^x`, `x` the representative of `x` in `[0, p)`. -/
+def eps (x : ZMod p) : ℤ := (-1 : ℤ) ^ x.val
+
+/-- The odd representative in `[1, 2p)` of a nonzero residue. -/
+def oddLift (a : ZMod p) : ℕ := if a.val % 2 = 1 then a.val else a.val + p
+
+/-- `F a = A(h/p)` at the odd lift `h` of `a`. -/
+def F (a : ZMod p) : ℤ := AlternatingQuadratic.A (oddLift p a) p
+
+/-- `H η = ∑_{n=1}^{(p-1)/2} (-1)^n η(n)`. -/
+noncomputable def H (η : MulChar (ZMod p) ℂ) : ℂ :=
+  ∑ n ∈ Icc 1 ((p - 1) / 2), (-1 : ℂ) ^ n * η n
+
+/-- `G η = ∑_{x ∈ ZMod p} (-1)^x η(x)`. -/
+noncomputable def G (η : MulChar (ZMod p) ℂ) : ℂ := ∑ x : ZMod p, (eps p x : ℂ) * η x
+
+/-- The half sum `S η = ∑_{n=1}^{(p-1)/2} η(n)`. -/
+noncomputable def S (η : MulChar (ZMod p) ℂ) : ℂ := ∑ n ∈ Icc 1 ((p - 1) / 2), η n
+
+/-- The quarter sum `Q η = ∑_{n=1}^{(p-1)/4} η(n)`. -/
+noncomputable def Q (η : MulChar (ZMod p) ℂ) : ℂ := ∑ n ∈ Icc 1 ((p - 1) / 4), η n
+
+end defs
+
+theorem F_eq {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) (a : ZMod p) :
+    F p a = ∑ n ∈ Icc 1 ((p - 1) / 2), (-1 : ℤ) ^ n * eps p (a * (n : ZMod p) ^ 2) := by
+  sorry
+
+theorem G_eq {p : ℕ} [hp : Fact p.Prime] (η : MulChar (ZMod p) ℂ) (hp2 : p ≠ 2) :
+    G p η = 2 * η 2 * S p η - ∑ x : ZMod p, η x := by
+  sorry
+
+theorem H_eq {p : ℕ} [hp : Fact p.Prime] (η : MulChar (ZMod p) ℂ) : H p η = 2 * η 2 * Q p η - S p η := by
+  sorry
+
+theorem G_even {p : ℕ} [hp : Fact p.Prime] (η : MulChar (ZMod p) ℂ) (hp2 : p ≠ 2) (he : η (-1) = 1) : G p η = 0 := by
+  sorry
+
+theorem S_even {p : ℕ} [hp : Fact p.Prime] (η : MulChar (ZMod p) ℂ) (hp2 : p ≠ 2) (he : η (-1) = 1) (h1 : η ≠ 1) :
+    S p η = 0 := by
+  sorry
+
+theorem fhat_eq {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) (χ : MulChar (ZMod p) ℂ) :
+    ∑ a : ZMod p, (F p a : ℂ) * χ⁻¹ a = H p (χ ^ 2) * G p χ⁻¹ := by
+  sorry
+
+theorem orbit_general {p : ℕ} [hp : Fact p.Prime] (χ : MulChar (ZMod p) ℂ) {m : ℕ} (hm : χ ^ m = 1) (f : ZMod p → ℂ) :
+    (m : ℂ) * ∑ a ∈ univ.filter (fun a => χ a = 1), f a
+      = ∑ j ∈ range m, ∑ a : ZMod p, f a * (χ ^ j)⁻¹ a := by
+  sorry
+
+theorem orbit {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) (χ : MulChar (ZMod p) ℂ) {m : ℕ} (hm : χ ^ m = 1) :
+    (m : ℂ) * ∑ a ∈ univ.filter (fun a => χ a = 1), (F p a : ℂ)
+      = ∑ j ∈ range m, H p (χ ^ (2 * j)) * G p (χ ^ j)⁻¹ := by
+  sorry
+
+theorem orbit_odd {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) (h4 : p % 4 = 1) (χ : MulChar (ZMod p) ℂ) {m : ℕ}
+    (hm : χ ^ m = 1) :
+    (m : ℂ) * ∑ a ∈ univ.filter (fun a => χ a = 1), (F p a : ℂ)
+      = 4 * ∑ j ∈ (range m).filter (fun j => (χ ^ j) (-1) = -1),
+          (χ ^ j) 2 * Q p (χ ^ (2 * j)) * S p (χ ^ j)⁻¹ := by
+  sorry
+
+theorem quartic_card {p : ℕ} [hp : Fact p.Prime] (ψ : MulChar (ZMod p) ℂ) (h4 : ψ ^ 4 = 1) (h2 : ψ 2 = I) (hp2 : p ≠ 2) :
+    4 * #(univ.filter fun a : ZMod p => ψ a = 1) = p - 1 := by
+  sorry
+
+theorem quartic {p : ℕ} [hp : Fact p.Prime] (ψ : MulChar (ZMod p) ℂ) (h4 : ψ ^ 4 = 1) (h2 : ψ 2 = I) (hp2 : p ≠ 2) :
+    ∑ a ∈ univ.filter (fun a => ψ a = 1), (F p a : ℂ) = 2 * Q p (ψ ^ 2) * ((S p ψ).im : ℂ) := by
+  sorry
+
+theorem F_mod_four_one {p : ℕ} [hp : Fact p.Prime] (h1 : p % 8 = 1) {a : ZMod p} (ha : a ≠ 0) : F p a ≡ 0 [ZMOD 4] := by
+  sorry
+
+theorem F_mod_four_five {p : ℕ} [hp : Fact p.Prime] (h5 : p % 8 = 5) {a : ZMod p} (ha : a ≠ 0) : F p a ≡ 2 [ZMOD 4] := by
+  sorry
+
+theorem orbit_dvd_four {p : ℕ} [hp : Fact p.Prime] (h1 : p % 8 = 1) (χ : MulChar (ZMod p) ℂ) :
+    (4 : ℤ) ∣ ∑ a ∈ univ.filter (fun a => χ a = 1), F p a := by
+  sorry
+
+theorem quartic_odd {p : ℕ} [hp : Fact p.Prime] (h5 : p % 8 = 5) (ψ : MulChar (ZMod p) ℂ) (h4 : ψ ^ 4 = 1) (h2 : ψ 2 = I) :
+    ∃ k : ℤ, Odd k ∧ Q p (ψ ^ 2) * ((S p ψ).im : ℂ) = k := by
+  sorry
+
+end OrbitSums
