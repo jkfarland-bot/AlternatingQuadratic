@@ -44,15 +44,14 @@ sources:
       interpretations of Remark 7.2 (quoted).
     license: "CC-BY-4.0"
     author_endorsement: "participated"
-  - title: "MeanResidue: a Lean 4 formalization of the mean quadratic residue"
-    authors:
-      - "Joseph S. Farland"
-    type: "software"
-    location: "https://github.com/jkfarland-bot/MeanResidue, tag v1.03; doi:10.5281/zenodo.24507181"
-    relationship: "builds_on"
-    note: "Supplies S_n, s(n), G(d) and the divisor-sum formula used in Theorem 4.1."
-    license: "Apache-2.0"
-    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/jkfarland-bot/MeanResidue"
+    relationship: "builds-on"
+    note: >-
+      MeanResidue: a Lean 4 formalization of the mean quadratic residue. https://github.com/jkfarland-bot/MeanResidue,
+      tag v1.03; doi:10.5281/zenodo.24507181. Supplies S_n, s(n), G(d) and the divisor-sum formula used in Theorem
+      4.1.
 
 status:
   scope: >-

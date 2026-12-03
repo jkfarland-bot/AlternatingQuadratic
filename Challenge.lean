@@ -1,7 +1,6 @@
 module
 
 public import Mathlib
-public import MeanResidue
 
 @[expose] public section
 
@@ -12,10 +11,62 @@ This file is the statement surface for Lean's comparator. It restates the defini
 states each result with `sorry`; `Solution.lean` proves every statement with the same name and type, using the
 development in `AlternatingQuadratic/`. `MeanResidue` (the formalization of the Chamberland-Dilcher note) supplies the mean
 quadratic residue `MeanResidue.S`, the root count `MeanResidue.s`, the divisor terms `MeanResidue.G` and the
-Bernoulli form `MeanResidue.hB`.
+Bernoulli form `MeanResidue.hB`; their definitions are restated below.
 -/
 
 open Finset
+
+/-!
+## Definitions of the dependency MeanResidue
+
+Restated verbatim from MeanResidue (`MeanResidue/Defs.lean`, `Count.lean`, `Phi.lean`, `Lambda.lean`, tag `v1.03`), each
+in the `open` context of its source file, so that this file imports only Mathlib; Comparator checks them against
+MeanResidue's own definitions, bodies included.
+-/
+
+namespace MeanResidue
+
+/-- The mean quadratic residue `S n = (1/n) ∑_{k<n} Rem(k² ÷ n)`. -/
+def S (n : ℕ) : ℚ := (∑ k ∈ range n, ((k ^ 2 % n : ℕ) : ℚ)) / n
+
+/-- `s n = #{k < n : n ∣ k²}`. -/
+def s (n : ℕ) : ℕ := #{k ∈ range n | n ∣ k ^ 2}
+
+/-- The Bernoulli form of the weighted class number of `-d`: `hB d = -(1/d) ∑_{a<d} a (a/d)`. -/
+def hB (d : ℕ) : ℚ := -(∑ a ∈ range d, (a : ℚ) * jacobiSym a d) / d
+
+section
+open ArithmeticFunction
+open scoped ArithmeticFunction.zeta
+
+/-- The number of square roots of `a` modulo `n`. -/
+noncomputable def cnt (n : ℕ) (a : ℤ) : ℕ := Nat.card {x : ZMod n // x ^ 2 = (a : ZMod n)}
+
+/-- `cnt` as a multiplicative arithmetic function. -/
+noncomputable def cntAF (a : ℤ) : ArithmeticFunction ℤ :=
+  ⟨fun n => if n = 0 then 0 else (cnt n a : ℤ), by simp⟩
+
+end
+
+section
+open ArithmeticFunction
+open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
+
+/-- `phi · b = μ * cnt(·, b)`. -/
+noncomputable def phiAF (b : ℤ) : ArithmeticFunction ℤ := (μ : ArithmeticFunction ℤ) * cntAF b
+
+/-- `phi d b = ∑_{e ∣ d} μ(d/e) cnt(e, b)`. -/
+noncomputable def phi (d : ℕ) (b : ℤ) : ℤ := phiAF b d
+
+end
+
+/-- The sawtooth functional `Lam d g = -(1/d) ∑_{0<b<d} g(b) (b - d/2)`. -/
+def Lam (d : ℕ) (g : ℤ → ℚ) : ℚ := -(∑ b ∈ Ico 1 d, g b * ((b : ℚ) - d / 2)) / d
+
+/-- The contribution of the divisor `d`: `G d = Lam d (phi d ·)`. -/
+noncomputable def G (d : ℕ) : ℚ := Lam d (fun b => (phi d b : ℚ))
+
+end MeanResidue
 
 namespace AlternatingQuadratic
 
