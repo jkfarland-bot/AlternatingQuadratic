@@ -7,9 +7,10 @@ class numbers, and orbit sums over subgroups* (preprint, Zenodo, 2026,
 Software DOI (all versions): [10.5281/zenodo.24795415](https://doi.org/10.5281/zenodo.24795415); v1.0.0:
 [10.5281/zenodo.24795416](https://doi.org/10.5281/zenodo.24795416).
 
-For odd `N` and an integer `h` let `A(h/N) = ∑_{n=1}^{(N-1)/2} (-1)^⌊hn²/N⌋` and `L(h/N) = ∑_{n=1}^{(N-1)/2} ⌊hn²/N⌋`.
+For odd `N` and a numerator `h` let `A(h/N) = ∑_{n=1}^{(N-1)/2} (-1)^⌊hn²/N⌋` and `L(h/N) = ∑_{n=1}^{(N-1)/2} ⌊hn²/N⌋`.
 The weight is the parity of a lattice count, so `A` is determined modulo `4` by `L`, and `L` is evaluated through the
-Bernoulli form `hB(p) = -(1/p) ∑_{a<p} a (a/p)` of the class number. For a prime `p` the function
+Bernoulli form `hB(p) = -(1/p) ∑_{a<p} a (a/p)` of the class number. The note allows integer numerators; the Lean
+statements below take every numerator (`h`, and `a` in `A(2a/p)`) to be a natural number. For a prime `p` the function
 `F(a) = A(h/p)`, `h` the odd representative of `a` in `[1, 2p)`, is then studied on `(Z/p)^×`: its Fourier coefficients
 and its sums over subgroups.
 
@@ -18,14 +19,15 @@ and its sums over subgroups.
 Congruences (namespace `AlternatingQuadratic`, Sections 2 to 4 of the note):
 
 - `A_modEq`: `A(h/N) ≡ (N-1)/2 - 2 L(h/N) (mod 4)` for all natural numbers `h`, `N`.
-- `L_identity`: for an odd prime `p` and a natural number `h` with `p ∤ h`, `24p L(h/p) = hp(p²-1) - 6p(p-1) - 12 (h/p) S(p)`, where `S(p) = ∑_a a (a/p)`.
+- `L_identity`: for an odd prime `p` and a natural number `h` with `p ∤ h`,
+  `24p L(h/p) = hp(p²-1) - 6p(p-1) - 12 (h/p) S(p)`, where `S(p) = ∑_a a (a/p)`.
 - `p_dvd_S`, `S_eq_zero`: `p ∣ S(p)` for `p > 3`, and `S(p) = 0` for `p ≡ 1 (mod 4)`.
-- `two_L_exact`, `A_prime_modEq`: for a prime `p > 3` and `p ∤ h`, with `hB(p) = -S(p)/p` (an integer by `p_dvd_S`),
-  `2 L(h/p) = 2h (p²-1)/24 - (p-1)/2 + (h/p) hB(p)` and
+- `two_L_exact`, `A_prime_modEq`: for a prime `p > 3` and a natural number `h` with `p ∤ h`, with
+  `hB(p) = -S(p)/p` (an integer by `p_dvd_S`), `2 L(h/p) = 2h (p²-1)/24 - (p-1)/2 + (h/p) hB(p)` and
   `A(h/p) ≡ (p-1) - 2h (p²-1)/24 - (h/p) hB(p) (mod 4)`.
 - `A_one_mod_four`, `A_three_mod_four`: for a prime `p > 3`, `A(1/p) ≡ (p-1)/2 (mod 4)` if `p ≡ 1 (mod 4)`; if
   `p ≡ 3 (mod 4)`, `hB(p)` is odd and `A(1/p) ≡ hB(p) - (p+1)/2 (mod 4)`.
-- `A_even`: for a prime `p > 3` and `p ∤ a`, `A(2a/p) = (a/p)(2 - (2/p)) hB(p)` exactly.
+- `A_even`: for a prime `p > 3` and a natural number `a` with `p ∤ a`, `A(2a/p) = (a/p)(2 - (2/p)) hB(p)` exactly.
 - `L_one_eq`, `A_odd_modEq`: for every odd `N`, `24 L(1/N) = N² - 1 - 12 S_N`, and there is an integer `m` with
   `A(1/N) = (N-1)/2 - ((N²-1)/12 - (N - s(N))/2 + ∑_{d∣N} G(d)) + 4m` in `ℚ`, with `S_N`, `s`, `G` from
   [MeanResidue](https://github.com/jkfarland-bot/MeanResidue) (`v1.03`). So the bracket is an integer and determines
@@ -43,18 +45,24 @@ representative of `a` in `[1, 2p)`, with `ε(x) = (-1)^⟨x⟩`, `G(η) = ∑_x 
 - `fhat_eq`: `∑_a F(a) χ̄(a) = H(χ²) G(χ̄)`.
 - `orbit_general`: for `χ^m = 1` and any function `f` on `ℤ/p`, `m ∑_{χ(a)=1} f(a) = ∑_{j<m} ∑_a f(a) χ̄^j(a)`.
 - `orbit`: for `χ^m = 1`, `m ∑_{χ(a)=1} F(a) = ∑_{j<m} H(χ^{2j}) G(χ̄^j)`.
-- `orbit_odd`: for `p ≡ 1 (mod 4)` and `χ^m = 1`, `m ∑_{χ(a)=1} F(a) = 4 ∑_{j<m, χ^j odd} χ^j(2) Q(χ^{2j}) S(χ̄^j)`.
+- `orbit_odd`: for `p ≡ 1 (mod 4)` and `χ^m = 1`,
+  `m ∑_{χ(a)=1} F(a) = 4 ∑_{j<m, χ^j(-1)=-1} χ^j(2) Q(χ^{2j}) S(χ̄^j)`; the sum runs over the indices `j < m` with
+  `χ^j(-1) = -1`, not over odd `j`.
 - `quartic_card`, `quartic`: for `ψ^4 = 1`, `ψ(2) = i`, the kernel has `(p-1)/4` elements and
   `∑_{ψ(a)=1} F(a) = 2 Q(ψ²) Im S(ψ)`.
 - `F_mod_four_one`, `F_mod_four_five`: for `a ≢ 0 (mod p)`, `F(a) ≡ 0 (mod 4)` if `p ≡ 1 (mod 8)` and `F(a) ≡ 2 (mod 4)`
   if `p ≡ 5 (mod 8)`.
-- `quartic_odd`: for `p ≡ 5 (mod 8)` and `ψ` with `ψ^4 = 1`, `ψ(2) = i`, `Q(ψ²) Im S(ψ)` is an odd integer.
+- `quartic_odd`: for `p ≡ 5 (mod 8)` and `ψ` with `ψ^4 = 1`, `ψ(2) = i`, `Q(ψ²) Im S(ψ)` is an odd integer; with
+  `quartic`, the kernel sum `∑_{ψ(a)=1} F(a)` is twice an odd integer, so it is `2` modulo `4`.
 - `orbit_dvd_four`: for `p ≡ 1 (mod 8)` and every character `χ`, `4 ∣ ∑_{χ(a)=1} F(a)`. The consequence
-  `32 ∣ (p-1) A_8(p)` for the octic mean is drawn in the note; `A_8` is not defined in Lean.
+  `32 ∣ (p-1) A_8(p)` for the octic mean is drawn in the note; `A_8` is not defined in Lean. The note's explicit octic
+  formula (Corollary 8.3) also uses a step not formalized: `orbit_odd` with `m = 8` sums over the `j < 8` with
+  `χ^j(-1) = -1`, and the note identifies these as `j = 1, 3, 5, 7` under its octic hypotheses.
 
 The orbit part was first prepared as a separate repository, OrbitSums, and merged here before either was archived.
 
-`AlternatingQuadratic/Challenge.lean` restates the definitions and the statements; `AlternatingQuadratic/Solution.lean` imports the proofs in `AlternatingQuadratic/`.
+`AlternatingQuadratic/Challenge.lean` restates the definitions and the statements; `AlternatingQuadratic/Solution.lean`
+imports the proofs in `AlternatingQuadratic/`.
 Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda and con-ron kernels
 (`scripts/verify-comparator.sh`). No `sorry`, no `native_decide`; standard axioms only.
 

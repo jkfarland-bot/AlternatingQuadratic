@@ -16,12 +16,12 @@ project:
     sum_x (-1)^x eta(x) and H(eta) = sum_{n<p/2} (-1)^n eta(n), and the vanishing of G(eta) for even eta and of S(eta) =
     sum_{n<p/2} eta(n) for even eta != 1; the factorization sum_a F(a) conj(chi)(a) = H(chi^2) G(conj chi); that for
     chi^m = 1, m times the sum of F over the kernel of chi is sum_{j<m} H(chi^{2j}) G(conj chi^j), which for p = 1 (mod
-    4) is 4 sum over the odd powers chi^j of chi^j(2) Q(chi^{2j}) S(conj chi^j), with Q the quarter sum; the quartic
-    orbit sum_{psi(a)=1} F(a) = 2 Q(psi^2) Im S(psi) for psi^4 = 1, psi(2) = i; F(a) modulo 4 for a nonzero mod p and p
-    = 1, 5 (mod 8); the oddness of Q(psi^2) Im S(psi) for such psi and p = 5 (mod 8); and the divisibility by 4 of the
-    sum of F over the kernel of every character for p = 1 (mod 8). The consequence 32 | (p-1) A_8(p) for the octic mean
-    is drawn in the note. These results were first prepared as a separate release, OrbitSums, merged here before any
-    release was archived.
+    4) is 4 times the sum over the indices j < m with chi^j(-1) = -1 of chi^j(2) Q(chi^{2j}) S(conj chi^j), with Q the
+    quarter sum; the quartic orbit sum_{psi(a)=1} F(a) = 2 Q(psi^2) Im S(psi) for psi^4 = 1, psi(2) = i; F(a) modulo 4
+    for a nonzero mod p and p = 1, 5 (mod 8); the oddness of Q(psi^2) Im S(psi) for such psi and p = 5 (mod 8); and the
+    divisibility by 4 of the sum of F over the kernel of every character for p = 1 (mod 8). The consequence 32 | (p-1)
+    A_8(p) for the octic mean is drawn in the note. These results were first prepared as a separate release, OrbitSums,
+    merged here before any release was archived.
   authors:
     - "Joseph S. Farland"
   license: "Apache-2.0"
@@ -61,14 +61,16 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized: the parity step; the exact lattice-count identity at odd primes; p | S(p) and S(p) = 0 for p = 1 (mod 4);
-    the exact formula for 2 L(h/p) and the congruence for A(h/p) modulo 4; the cases h = 1 including the oddness of hB(p)
-    for p = 3 (mod 4); the exact value of A(2a/p); the lattice count and the congruence for A(N) for every odd N; agreement
-    of hB(p) with MeanResidue's Jacobi-symbol form; the sign form of F; the half-sum identities; the factorization of the
-    Fourier coefficients; orbit sums as kernel sums and their reduction to odd powers for p = 1 (mod 4); the quartic orbit
-    and the size of the kernel; F modulo 4 for p = 1, 5 (mod 8); the oddness of the quartic orbit; divisibility by 4 of
-    kernel sums for p = 1 (mod 8). Not formalized: Dirichlet's class number formula and the conductor formula, kernels as
-    groups of powers, the existence of psi, and the class number interpretations (quoted).
+    Formalized: the parity step; the exact lattice-count identity at odd primes; p | S(p) and S(p) = 0 for p = 1 (mod
+    4); for natural-number numerators h and a, the exact formula for 2 L(h/p) and the congruence for A(h/p) modulo 4;
+    the cases h = 1 including the oddness of hB(p) for p = 3 (mod 4); the exact value of A(2a/p); the lattice count for
+    every odd N and an expression of A(1/N) as a divisor sum plus 4 times an integer; agreement of hB(p) with
+    MeanResidue's Jacobi-symbol form; the sign form of F; the half-sum identities; the factorization of the Fourier
+    coefficients; orbit sums as kernel sums and, for p = 1 (mod 4), their reduction to the indices j < m with chi^j(-1)
+    = -1; the quartic orbit and the size of the kernel; F modulo 4 for p = 1, 5 (mod 8); that Q(psi^2) Im S(psi) is an
+    odd integer for p = 5 (mod 8), psi^4 = 1, psi(2) = i (so the quartic kernel sum, twice that integer, is 2 modulo 4);
+    divisibility by 4 of kernel sums for p = 1 (mod 8). Not formalized: Dirichlet's class number formula and the
+    conductor formula, kernels as groups of powers, the existence of psi, and the class number interpretations (quoted).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -94,16 +96,21 @@ automation:
 
 fidelity:
   divergences: >-
-    The Legendre symbol is Mathlib's quadratic character of ZMod p. S(p) is a sum over ZMod p of the character times the
-    canonical representative, and hB(p) is defined as -(S(p) / p) with integer division; p_dvd_S shows the division is
-    exact. (p^2-1)/24 is natural-number division, exact for p > 3 by the note's Corollary 2.3. The odd-modulus statement is
-    an existence of an integer multiple of 4 in Q, with S_N, s(N) and G(d) taken from MeanResidue. In the orbit part
-    (namespace OrbitSums) characters are MulChar (ZMod p) C. The subgroup of m-th powers is replaced by the kernel
-    {a : chi(a) = 1} of a character with chi^m = 1; the note's means A_m(p) are the kernel sums divided by the kernel
-    size. The quartic character is any psi with psi^4 = 1 and psi(2) = i; that psi^2 is the Legendre symbol is not used.
-    The odd lift is a.val if odd and a.val + p otherwise. The octic formula of Corollary 8.3 is the case m = 8 of
-    orbit_odd; only its divisibility statement is a separate theorem. A named instance neZero_of_fact_prime supplies
-    NeZero p for every sum over ZMod p, so that the Challenge and the development use the same constant.
+    The Legendre symbol is Mathlib's quadratic character of ZMod p. The note states the floor sums and their identities
+    for integer numerators; the Lean statements take every numerator to be a natural number (h in A_modEq, L_identity,
+    two_L_exact and A_prime_modEq; a in A_even, where the numerator is 2a), so negative numerators are not covered. S(p)
+    is a sum over ZMod p of the character times the canonical representative, and hB(p) is defined as -(S(p) / p) with
+    integer division; p_dvd_S shows the division is exact. (p^2-1)/24 is natural-number division, exact for p > 3 by the
+    note's Corollary 2.3. The odd-modulus statement is an existence of an integer multiple of 4 in Q, with S_N, s(N) and
+    G(d) taken from MeanResidue. In the orbit part (namespace OrbitSums) characters are MulChar (ZMod p) C. The subgroup
+    of m-th powers is replaced by the kernel {a : chi(a) = 1} of a character with chi^m = 1; the note's means A_m(p) are
+    the kernel sums divided by the kernel size. The quartic character is any psi with psi^4 = 1 and psi(2) = i; that
+    psi^2 is the Legendre symbol is not used. The odd lift is a.val if odd and a.val + p otherwise. For the octic mean
+    of Corollary 8.3, Lean proves the general filtered identity orbit_odd (for m = 8, a sum over the indices j < 8 with
+    chi^j(-1) = -1) and, separately, the divisibility of every kernel sum by 4 for p = 1 (mod 8) (orbit_dvd_four). The
+    note's explicit octic formula makes the further identification of the contributing indices as j = 1, 3, 5, 7 under
+    its octic hypotheses, and draws 32 | (p-1) A_8(p); neither step is formalized. A named instance neZero_of_fact_prime
+    supplies NeZero p for every sum over ZMod p, so that the Challenge and the development use the same constant.
 
 review:
   status: "self-assessed"
