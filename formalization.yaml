@@ -5,23 +5,24 @@ project:
   name: "AlternatingQuadratic: the alternating quadratic floor sum modulo 4 and its orbit sums"
   description: >-
     For natural numbers h and N let A(h/N) = sum_{n=1}^{(N-1)/2} (-1)^floor(h n^2/N) and L(h/N) = sum floor(h n^2/N).
-    The development proves that A(h/N) = (N-1)/2 - 2 L(h/N) (mod 4); that for an odd prime p not dividing h, 24 p L(h/p)
-    = h p (p^2-1) - 6 p (p-1) - 12 (h/p) S(p) with S(p) = sum_a a (a/p); that p divides S(p) for p > 3 and S(p) = 0 for
-    p = 1 (mod 4); hence, with hB(p) = -S(p)/p, for a prime p > 3 not dividing h the congruence A(h/p) = (p-1) -
-    2h(p^2-1)/24 - (h/p) hB(p) (mod 4), the oddness of hB(p) for p = 3 (mod 4), and the identity A(2a/p) = (a/p)(2 -
-    (2/p)) hB(p) for p not dividing a. For every odd N it proves that A(1/N) equals (N-1)/2 - ((N^2-1)/12 - (N - s(N))/2
-    + sum_{d | N} G(d)) plus 4 times an integer, with s(N) and the divisor terms G(d) formalized in MeanResidue; that
-    G(d) is a weighted class number is quoted. For an odd prime p and a residue a modulo p let F(a) = A(h/p), h the odd
-    representative of a in [1, 2p). The development proves the sign form of F; the half-sum identities for G(eta) =
-    sum_x (-1)^x eta(x) and H(eta) = sum_{n<p/2} (-1)^n eta(n), and the vanishing of G(eta) for even eta and of S(eta) =
-    sum_{n<p/2} eta(n) for even eta != 1; the factorization sum_a F(a) conj(chi)(a) = H(chi^2) G(conj chi); that for
-    chi^m = 1, m times the sum of F over the kernel of chi is sum_{j<m} H(chi^{2j}) G(conj chi^j), which for p = 1 (mod
-    4) is 4 times the sum over the indices j < m with chi^j(-1) = -1 of chi^j(2) Q(chi^{2j}) S(conj chi^j), with Q the
-    quarter sum; the quartic orbit sum_{psi(a)=1} F(a) = 2 Q(psi^2) Im S(psi) for psi^4 = 1, psi(2) = i; F(a) modulo 4
-    for a nonzero mod p and p = 1, 5 (mod 8); the oddness of Q(psi^2) Im S(psi) for such psi and p = 5 (mod 8); and the
-    divisibility by 4 of the sum of F over the kernel of every character for p = 1 (mod 8). The consequence 32 | (p-1)
-    A_8(p) for the octic mean is drawn in the note. These results were first prepared as a separate release, OrbitSums,
-    merged here before any release was archived.
+    The development proves that A(h/N) = K - 2 L(h/N) (mod 4) with K = floor((N-1)/2) the number of summands
+    (natural-number subtraction and division); that for an odd prime p not dividing h, 24 p L(h/p) = h p (p^2-1) - 6 p
+    (p-1) - 12 (h/p) S(p) with S(p) = sum_a a (a/p); that p divides S(p) for p > 3 and S(p) = 0 for p = 1 (mod 4);
+    hence, with hB(p) = -S(p)/p, for a prime p > 3 not dividing h the congruence A(h/p) = (p-1) - 2h(p^2-1)/24 - (h/p)
+    hB(p) (mod 4), the oddness of hB(p) for p = 3 (mod 4), and the identity A(2a/p) = (a/p)(2 - (2/p)) hB(p) for p not
+    dividing a. For every odd N it proves that A(1/N) equals (N-1)/2 - ((N^2-1)/12 - (N - s(N))/2 + sum_{d | N} G(d))
+    plus 4 times an integer, with s(N) and the divisor terms G(d) formalized in MeanResidue; that G(d) is a weighted
+    class number is quoted. For an odd prime p and a residue a modulo p let F(a) = A(h/p), h the odd representative of a
+    in [1, 2p). The development proves the sign form of F; the half-sum identities for G(eta) = sum_x (-1)^x eta(x) and
+    H(eta) = sum_{n<p/2} (-1)^n eta(n), and the vanishing of G(eta) for even eta and of S(eta) = sum_{n<p/2} eta(n) for
+    even eta != 1; the factorization sum_a F(a) conj(chi)(a) = H(chi^2) G(conj chi); that for chi^m = 1, m times the sum
+    of F over the kernel of chi is sum_{j<m} H(chi^{2j}) G(conj chi^j), which for p = 1 (mod 4) is 4 times the sum over
+    the indices j < m with chi^j(-1) = -1 of chi^j(2) Q(chi^{2j}) S(conj chi^j), with Q the quarter sum; the quartic
+    orbit sum_{psi(a)=1} F(a) = 2 Q(psi^2) Im S(psi) for psi^4 = 1, psi(2) = i; F(a) modulo 4 for a nonzero mod p and p
+    = 1, 5 (mod 8); the oddness of Q(psi^2) Im S(psi) for such psi and p = 5 (mod 8); and the divisibility by 4 of the
+    sum of F over the kernel of every character for p = 1 (mod 8). The consequence 32 | (p-1) A_8(p) for the octic mean
+    is drawn in the note. These results were first prepared as a separate release, OrbitSums, merged here before any
+    release was archived.
   authors:
     - "Joseph S. Farland"
   license: "Apache-2.0"

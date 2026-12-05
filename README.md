@@ -18,7 +18,8 @@ and its sums over subgroups.
 
 Congruences (namespace `AlternatingQuadratic`, Sections 2 to 4 of the note):
 
-- `A_modEq`: `A(h/N) ≡ (N-1)/2 - 2 L(h/N) (mod 4)` for all natural numbers `h`, `N`.
+- `A_modEq`: `A(h/N) ≡ K - 2 L(h/N) (mod 4)` for all natural numbers `h`, `N`, where `K = ⌊(N-1)/2⌋` is the number
+  of summands (natural-number subtraction and division, so `K = 0` for `N ≤ 2`).
 - `L_identity`: for an odd prime `p` and a natural number `h` with `p ∤ h`,
   `24p L(h/p) = hp(p²-1) - 6p(p-1) - 12 (h/p) S(p)`, where `S(p) = ∑_a a (a/p)`.
 - `p_dvd_S`, `S_eq_zero`: `p ∣ S(p)` for `p > 3`, and `S(p) = 0` for `p ≡ 1 (mod 4)`.
