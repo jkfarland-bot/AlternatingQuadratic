@@ -16,7 +16,7 @@ roots = ["AlternatingQuadratic.Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]
+roots = ["AlternatingQuadratic.Solution"]
 
 [[require]]
 name = "MeanResidue"

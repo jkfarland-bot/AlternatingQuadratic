@@ -1,6 +1,6 @@
 {
   "challenge_module": "AlternatingQuadratic.Challenge",
-  "solution_module": "Solution",
+  "solution_module": "AlternatingQuadratic.Solution",
   "theorem_names": [
     "AlternatingQuadratic.A_modEq",
     "AlternatingQuadratic.L_identity",

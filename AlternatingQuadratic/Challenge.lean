@@ -8,7 +8,7 @@ public import Mathlib
 # The alternating quadratic floor sum modulo 4 (statements)
 
 This file is the statement surface for Lean's comparator. It restates the definitions of `AlternatingQuadratic/Defs.lean` and
-states each result with `sorry`; `Solution.lean` proves every statement with the same name and type, using the
+states each result with `sorry`; `AlternatingQuadratic/Solution.lean` proves every statement with the same name and type, using the
 development in `AlternatingQuadratic/`. `MeanResidue` (the formalization of the Chamberland-Dilcher note) supplies the mean
 quadratic residue `MeanResidue.S`, the root count `MeanResidue.s`, the divisor terms `MeanResidue.G` and the
 Bernoulli form `MeanResidue.hB`; their definitions are restated below.

@@ -54,7 +54,7 @@ representative of `a` in `[1, 2p)`, with `ε(x) = (-1)^⟨x⟩`, `G(η) = ∑_x 
 
 The orbit part was first prepared as a separate repository, OrbitSums, and merged here before either was archived.
 
-`AlternatingQuadratic/Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `AlternatingQuadratic/`.
+`AlternatingQuadratic/Challenge.lean` restates the definitions and the statements; `AlternatingQuadratic/Solution.lean` imports the proofs in `AlternatingQuadratic/`.
 Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda and con-ron kernels
 (`scripts/verify-comparator.sh`). No `sorry`, no `native_decide`; standard axioms only.
 
