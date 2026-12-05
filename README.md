@@ -17,33 +17,40 @@ and its sums over subgroups.
 
 Congruences (namespace `AlternatingQuadratic`, Sections 2 to 4 of the note):
 
-- `A_modEq`: `A(h/N) ≡ (N-1)/2 - 2 L(h/N) (mod 4)` for all `h`, `N`.
-- `L_identity`: for an odd prime `p ∤ h`, `24p L(h/p) = hp(p²-1) - 6p(p-1) - 12 (h/p) S(p)`, where `S(p) = ∑_a a (a/p)`.
+- `A_modEq`: `A(h/N) ≡ (N-1)/2 - 2 L(h/N) (mod 4)` for all natural numbers `h`, `N`.
+- `L_identity`: for an odd prime `p` and a natural number `h` with `p ∤ h`, `24p L(h/p) = hp(p²-1) - 6p(p-1) - 12 (h/p) S(p)`, where `S(p) = ∑_a a (a/p)`.
 - `p_dvd_S`, `S_eq_zero`: `p ∣ S(p)` for `p > 3`, and `S(p) = 0` for `p ≡ 1 (mod 4)`.
-- `two_L_exact`, `A_prime_modEq`: for a prime `p > 3`, `p ∤ h`,
+- `two_L_exact`, `A_prime_modEq`: for a prime `p > 3` and `p ∤ h`, with `hB(p) = -S(p)/p` (an integer by `p_dvd_S`),
   `2 L(h/p) = 2h (p²-1)/24 - (p-1)/2 + (h/p) hB(p)` and
   `A(h/p) ≡ (p-1) - 2h (p²-1)/24 - (h/p) hB(p) (mod 4)`.
-- `A_one_mod_four`, `A_three_mod_four`: `A(p) ≡ (p-1)/2 (mod 4)` for `p ≡ 1 (mod 4)`; for `p ≡ 3 (mod 4)`, `hB(p)` is odd
-  and `A(p) ≡ hB(p) - (p+1)/2 (mod 4)`.
-- `A_even`: `A(2a/p) = (a/p)(2 - (2/p)) hB(p)` exactly.
-- `L_one_eq`, `A_odd_modEq`: for every odd `N`, `24 L(1/N) = N² - 1 - 12 S_N` and
-  `A(N) ≡ (N-1)/2 - ((N²-1)/12 - (N - s(N))/2 + ∑_{d∣N} G(d)) (mod 4)`, with `S_N`, `s`, `G` from
-  [MeanResidue](https://github.com/jkfarland-bot/MeanResidue) (`v1.03`).
-- `hB_eq_meanResidue`: `hB(p)` agrees with MeanResidue's Bernoulli form written with the Jacobi symbol.
+- `A_one_mod_four`, `A_three_mod_four`: for a prime `p > 3`, `A(1/p) ≡ (p-1)/2 (mod 4)` if `p ≡ 1 (mod 4)`; if
+  `p ≡ 3 (mod 4)`, `hB(p)` is odd and `A(1/p) ≡ hB(p) - (p+1)/2 (mod 4)`.
+- `A_even`: for a prime `p > 3` and `p ∤ a`, `A(2a/p) = (a/p)(2 - (2/p)) hB(p)` exactly.
+- `L_one_eq`, `A_odd_modEq`: for every odd `N`, `24 L(1/N) = N² - 1 - 12 S_N`, and there is an integer `m` with
+  `A(1/N) = (N-1)/2 - ((N²-1)/12 - (N - s(N))/2 + ∑_{d∣N} G(d)) + 4m` in `ℚ`, with `S_N`, `s`, `G` from
+  [MeanResidue](https://github.com/jkfarland-bot/MeanResidue) (`v1.03`). So the bracket is an integer and determines
+  `A(1/N)` modulo 4; that `G(d)` is a weighted class number is quoted (see below).
+- `hB_eq_meanResidue`: for a prime `p > 3`, `hB(p)` agrees with MeanResidue's Bernoulli form written with the Jacobi
+  symbol.
 
-Orbit sums (namespace `OrbitSums`, Sections 5 to 8), with `ε(x) = (-1)^⟨x⟩`, `G(η) = ∑_x ε(x) η(x)`,
+Orbit sums (namespace `OrbitSums`, Sections 5 to 8), for an odd prime `p` and `F(a) = A(h/p)` with `h` the odd
+representative of `a` in `[1, 2p)`, with `ε(x) = (-1)^⟨x⟩`, `G(η) = ∑_x ε(x) η(x)`,
 `H(η) = ∑_{n≤(p-1)/2} (-1)^n η(n)`, `S(η) = ∑_{n≤(p-1)/2} η(n)` and `Q(η) = ∑_{n≤(p-1)/4} η(n)`:
 
-- `F_eq`: the sign form `F(a) = ∑_{n≤(p-1)/2} (-1)^n ε(an²)`.
-- `G_eq`, `H_eq`, `G_even`, `S_even`: the half-sum identities, and `G(η) = 0`, `S(η) = 0` for even `η` (`η ≠ 1`).
+- `F_eq`: the sign form `F(a) = ∑_{n≤(p-1)/2} (-1)^n ε(an²)`, for every residue `a`.
+- `G_eq`, `H_eq`, `G_even`, `S_even`: the half-sum identities `G(η) = 2η(2) S(η) - ∑_x η(x)` and
+  `H(η) = 2η(2) Q(η) - S(η)`; `G(η) = 0` for every even `η`, and `S(η) = 0` for every even `η ≠ 1`.
 - `fhat_eq`: `∑_a F(a) χ̄(a) = H(χ²) G(χ̄)`.
-- `orbit_general`, `orbit`: for `χ^m = 1`, `m ∑_{χ(a)=1} F(a) = ∑_{j<m} H(χ^{2j}) G(χ̄^j)`.
-- `orbit_odd`: for `p ≡ 1 (mod 4)` only the odd powers of `χ` contribute, through `4 χ^j(2) Q(χ^{2j}) S(χ̄^j)`.
+- `orbit_general`: for `χ^m = 1` and any function `f` on `ℤ/p`, `m ∑_{χ(a)=1} f(a) = ∑_{j<m} ∑_a f(a) χ̄^j(a)`.
+- `orbit`: for `χ^m = 1`, `m ∑_{χ(a)=1} F(a) = ∑_{j<m} H(χ^{2j}) G(χ̄^j)`.
+- `orbit_odd`: for `p ≡ 1 (mod 4)` and `χ^m = 1`, `m ∑_{χ(a)=1} F(a) = 4 ∑_{j<m, χ^j odd} χ^j(2) Q(χ^{2j}) S(χ̄^j)`.
 - `quartic_card`, `quartic`: for `ψ^4 = 1`, `ψ(2) = i`, the kernel has `(p-1)/4` elements and
   `∑_{ψ(a)=1} F(a) = 2 Q(ψ²) Im S(ψ)`.
-- `F_mod_four_one`, `F_mod_four_five`: `F(a) ≡ 0 (mod 4)` for `p ≡ 1 (mod 8)`, `F(a) ≡ 2 (mod 4)` for `p ≡ 5 (mod 8)`.
-- `quartic_odd`: `Q(ψ²) Im S(ψ)` is an odd integer for `p ≡ 5 (mod 8)`.
-- `orbit_dvd_four`: `4 ∣ ∑_{χ(a)=1} F(a)` for `p ≡ 1 (mod 8)`, so `32 ∣ (p-1) A_8(p)`.
+- `F_mod_four_one`, `F_mod_four_five`: for `a ≢ 0 (mod p)`, `F(a) ≡ 0 (mod 4)` if `p ≡ 1 (mod 8)` and `F(a) ≡ 2 (mod 4)`
+  if `p ≡ 5 (mod 8)`.
+- `quartic_odd`: for `p ≡ 5 (mod 8)` and `ψ` with `ψ^4 = 1`, `ψ(2) = i`, `Q(ψ²) Im S(ψ)` is an odd integer.
+- `orbit_dvd_four`: for `p ≡ 1 (mod 8)` and every character `χ`, `4 ∣ ∑_{χ(a)=1} F(a)`. The consequence
+  `32 ∣ (p-1) A_8(p)` for the octic mean is drawn in the note; `A_8` is not defined in Lean.
 
 The orbit part was first prepared as a separate repository, OrbitSums, and merged here before either was archived.
 
