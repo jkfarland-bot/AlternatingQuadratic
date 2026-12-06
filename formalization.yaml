@@ -118,13 +118,16 @@ review:
   reviewers:
     - "Joseph S. Farland"
   notes: >-
-    The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator, bodies
-    included. Section 9 of the note lists the statement that each theorem of Challenge.lean formalizes. The script in
-    numerics/ checks the statements over a finite range; it is not part of the formal verification. No external referee
-    has reviewed the note or the formalization. On 3 December 2026 every theorem and definition of Challenge.lean was
-    compared with the note by an independent reviewer, a separate instance of Claude Sonnet (Anthropic) with no part in
-    writing the development; its report is review/challenge_review_2026-12-03.md. It approved the statements with notes;
-    the abstract of the note and the list of statements not stated separately were revised in response.
+    The definitions in Challenge.lean are copied verbatim from the development. Comparator checks the 27 theorems listed
+    in comparator.json: the statement of each, together with the definitions it uses, must agree with the development,
+    bodies included. A copied definition is thus compared only through the selected theorems whose statements use it;
+    comparator.json lists no definition targets, and no separate comparison of each copied body is recorded. Section 9
+    of the note lists the statement that each theorem of Challenge.lean formalizes. The script in numerics/ checks the
+    statements over a finite range; it is not part of the formal verification. No external referee has reviewed the note
+    or the formalization. On 3 December 2026 every theorem and definition of Challenge.lean was compared with the note
+    by an independent reviewer, a separate instance of Claude Sonnet (Anthropic) with no part in writing the
+    development; its report is review/challenge_review_2026-12-03.md. It approved the statements with notes; the
+    abstract of the note and the list of statements not stated separately were revised in response.
 
 alignment:
   namespace: "AlternatingQuadratic"

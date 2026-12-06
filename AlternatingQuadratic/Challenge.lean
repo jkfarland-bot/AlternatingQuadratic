@@ -20,8 +20,8 @@ open Finset
 ## Definitions of the dependency MeanResidue
 
 Restated verbatim from MeanResidue (`MeanResidue/Defs.lean`, `Count.lean`, `Phi.lean`, `Lambda.lean`, tag `v1.03`), each
-in the `open` context of its source file, so that this file imports only Mathlib; Comparator checks them against
-MeanResidue's own definitions, bodies included.
+in the `open` context of its source file, so that this file imports only Mathlib; Comparator compares them with
+MeanResidue's own definitions through the theorems listed in comparator.json whose statements use them.
 -/
 
 namespace MeanResidue
